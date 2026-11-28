@@ -36,7 +36,8 @@ export class LocationController {
    * This renders the location management page for administrators
    * It has the option to select an location by ID in the URL
    *
-   * @type {express.RequestHandler}
+   * @param {express.Request} req | this is the express request object that contains: selected location id, the search, location filter and sort query parameters.
+   * @param {express.Response} res | this is the express response object that renders the location management page or the status page.
    */
   static viewLocationManagement(req, res) {
     const selectedLocationId = req.params.id;
@@ -105,7 +106,8 @@ export class LocationController {
   /**
    * This handles CREATE, UPDATE and DELETE actions that are completed on the location management page
    *
-   * @type {express.RequestHandler}
+   * @param {express.Request} req | this is the express request object that contains: selected location id, submitted form data and details of the authenticated user.
+   * @param {express.Response} res | this is the express response object that supports redirection after create, update or delete action is successful or it renders the status page.
    */
   static handleLocationManagement(req, res) {
     const selectedLocationId = req.params.id;
