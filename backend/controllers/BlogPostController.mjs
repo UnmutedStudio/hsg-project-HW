@@ -51,8 +51,9 @@ export class BlogPostController {
   }
   /**
    * Render the blog posts page, optionally filtered by a search term.
-   *
-   * @type {express.RequestHandler}
+   * 
+   * @param {express.Request} req | this is the express request object that contains the user details who is authenticated and the optional search query.
+   * @param {express.Response} res | this is the express response object that renders the list of blog posts or the status page
    */
   static viewBlogPostList(req, res) {
     if (req.query.search_term) {
@@ -91,8 +92,9 @@ export class BlogPostController {
   }
   /**
    * This renders the form that creates a new blog post
-   *
-   * @type {express.RequestHandler}
+   * 
+   * @param {express.Request} req | this is the express request object that contains: the details of the authenticated user. 
+   * @param {express.Response} res | this is the express response object that renders the create blog post page
    */
   static viewCreateBlogPost(req, res) {
     res.render('blog_post_create.ejs', {
@@ -101,8 +103,9 @@ export class BlogPostController {
   }
   /**
    * This validates the form that is submitted and creates a new post in the blog
-   *
-   * @type {express.RequestHandler}
+   *  
+   * @param {express.Request} req | this is the express request object that contains: the blog post details that were submitted and the authenticated user details
+   * @param {express.Response} res | this is the express response object that supports redirecting after a post is created or renders the status page
    */
   static createBlogPost(req, res) {
     const formData = req.body;
@@ -162,7 +165,10 @@ export class BlogPostController {
   }
   /**
    * This deletes a blog post if the user is authenticated and is the owner of the post
-   * @type {express.RequestHandler}
+   * 
+   * @param {express.Request} req | this is the express request object that contains: the blog post id that is selected and the user details (who has been authenticated)
+   * @param {express.Response} res | this is the express response object that supports redirecting after a post is deleted or renders the status page
+   * 
    */
   static deleteOwnBlogPost(req, res) {
     BlogPostModel.getById(req.params.id)
@@ -212,7 +218,9 @@ export class BlogPostController {
    * This renders the admin mangement page for Blog posts and has the option
    * to select a post by using the Id in the URL
    *
-   * @type {express.RequestHandler}
+   * @param {express.Request} req | this is the express request object that contains: a blod post ID that is selected, and the varying, search fileter, sort and date range query parameters. 
+   * @param {express.Response} res | this is the express response object that renders the blog management or status page.
+   * 
    */
   static viewBlogPostManagement(req, res) {
     const selectedBlogPostId = req.params.id;
@@ -328,7 +336,10 @@ export class BlogPostController {
   }
   /**
    * This handles the management of the Blog posts in the admin page for CREATE and DELETE actions
-   * @type {express.RequestHandler}
+   * 
+   * @param {express.Request} req | this is the express request object that contains: the Id of the selected post, data that is submitted in the form and the authenticated user details
+   * @param {express.Response} res | this is the express response object that supports redirection after creating or deleting a post has been successful or it renders the status page.
+   * 
    */
   static handleBlogPostManagement(req, res) {
     const selectedBlogPostId = req.params.id;

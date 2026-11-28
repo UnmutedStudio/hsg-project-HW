@@ -35,9 +35,11 @@ export class AuthenticationController {
   /**
    * This is a middleware function it loads the authenticated user from the database
    * from an existing user id that is active in the current session
-   *
-   * @type {express.RequestHandler}
-   *
+   * 
+   * @param {express.Request} req | this is the express request object that contains: 
+   * session and details of the user who is authenticated
+   * @param {express.Response} res | this is the express response object that is available to middleware even though not directly used in the function
+   * @param {express.NextFunction} next | this passes through to the next middleware function
    */
   static async #session_authentication(req, res, next) {
     if (req.session.userId && !req.authenticatedUser) {
@@ -53,7 +55,8 @@ export class AuthenticationController {
   /**
    * Implements getting the login page / view. It will have a form that allows the user to enter their email and password
    *
-   * @type {express.RequestHandler}
+   * @param {express.Request} req | this is the express request object that contains user details that is authenticated if they are available
+   * @param {express.Response} res | this is the express response object that renders the login page
    */
   static viewAuthenticate(req, res) {
     res.render('login.ejs', {
@@ -64,8 +67,10 @@ export class AuthenticationController {
   /**
    * Handles the login process, checks the body for an email and password, then attempts to find a matching user in the database.
    * If password verification is successful the user ID will be stored in the session, enabling the server to remember that the user has logged in.
-   *
-   * @type {express.RequestHandler}
+   * 
+   * @param {express.Request} req | this is the express request object that contains the current session, password and email that was submitted 
+   * @param {express.Response} res | this is the express response object that 
+   * supports redirecting a user who is authenticatied or renders the status page.
    */
   static async handleAuthenticate(req, res) {
     const email = req.body.email;
@@ -107,9 +112,11 @@ export class AuthenticationController {
     }
   }
   /**
-   * Handles the logging out the current user by clearing their session
-   * @type {express.RequestHandler}
-   *
+   * Handles the logging out of the current user by clearing their session
+   * 
+   * @param {express.Request} req | this is the express request object that contains session and details of the user who is authenticated
+   * @param {express.Response} res | this is the express response object that 
+   * renders the status page for logged out or unathenticated.
    */
   static handleDeauthenticate(req, res) {
     if (req.authenticatedUser) {

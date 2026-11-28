@@ -35,8 +35,11 @@ export class ActivityController {
   /**
    * This renders the Activity management page for administrators
    * It has the option to select an activity by ID in the URL
-   *
-   * @type {express.RequestHandler}
+   * 
+   * @param {express.Request} req | this is the express request object that contains:
+   * the activity ID that is selected, sort, search and filter query paramaters & authenticated user details
+   * @param {express.Response} res | this is the express response object that 
+   * renders the manegment page or status page
    */
   static viewActivityManagement(req, res) {
     const selectedActivityId = req.params.id;
@@ -104,8 +107,11 @@ export class ActivityController {
   }
   /**
    * This handles CREATE, UPDATE and DELETE actions that are completed on the Activity management page
-   *
-   * @type {express.RequestHandler}
+   * 
+   * @param {express.Request} req | this is the express request object that contains:
+   * the activity ID that is selected, authenticated user details and the data submitted in the form.
+   * @param {express.Response} res | this is the express response object that supports redirecting 
+   * after the action is successful or renders the status page for an error.
    */
   static handleActivityManagement(req, res) {
     const selectedActivityId = req.params.id;
