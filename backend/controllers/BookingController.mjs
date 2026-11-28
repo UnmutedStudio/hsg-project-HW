@@ -67,7 +67,8 @@ export class BookingController {
   /**
    * Render the booking table of own bookings for the authenticated member.
    *
-   * @type {express.RequestHandler}
+   * @param {express.Request} req | this is the express request object that contains: authenticated member, status & date range query parameters.
+   * @param {express.Response} res | this is the express response object that renders the member booking page or the status page.
    */
   static viewMyBookings(req, res) {
     BookingDetailsModel.getByMemberId(req.authenticatedUser.id)
@@ -129,8 +130,9 @@ export class BookingController {
   }
   /**
    * This renders the selected session details for the member to cross check before booking
-   *
-   * @type {express.RequestHandler}
+   * 
+   * @param {express.Request} req | this is the express request object that contains: session Id that is selected and the authenticated member details.
+   * @param {express.Response} res | this is the express response object that renders the review booking or status page.
    */
   static viewCreateBooking(req, res) {
     SessionDetailModel.getById(req.params.sessionId)
@@ -152,7 +154,8 @@ export class BookingController {
   /**
    * Render the confirmed booking made by the authenticated member user
    *
-   * @type {express.RequestHandler}
+   * @param {express.Request} req | this is the express request object that contains: the booking id that is selected and the authenticated member details
+   * @param {express.Response} res | this is the express response object that  renders the confirmed booking or status page.
    */
   static viewConfirmedBooking(req, res) {
     BookingModel.getById(req.params.id)
@@ -194,8 +197,9 @@ export class BookingController {
   /**
    * This renders the admin mangement page for bookings and has readable session and booking details
    * it also has the form dropdown data available.
-   *
-   * @type {express.RequestHandler}
+   * 
+   * @param {express.Request} req | this is the express request object that contains: booking is that is selected and search, filter, date ranges and sort query parameters.
+   * @param {express.Response} res | this is the express response object that renders the booking management page or the status page.
    */
   static viewBookingManagement(req, res) {
     const selectedBookingId = req.params.id;
@@ -437,7 +441,8 @@ export class BookingController {
   /**
    * This handles the management of the bookings in the admin page for CREATE, Update and DELETE actions
    *
-   * @type {express.RequestHandler}
+   * @param {express.Request} req | this is the express request object that contains: booking id that is selected, form data that is submitted and authenticated user details.
+   * @param {express.Response} res | this is the express response object that supports redirection afte the creat update or delete action is successful or it shows the status page. 
    */
   static handleBookingManagement(req, res) {
     const selectedBookingId = req.params.id;
@@ -625,7 +630,8 @@ export class BookingController {
    * This handles the management of the Bookings from the authenicated member
    * the page allows for CREATE and DELETE actions
    *
-   * @type {express.RequestHandler}
+   * @param {express.Request} req | this is the express request object that contains: booking id that is selected, form data that is submitted and authenticated member details.
+   * @param {express.Response} res | this is the express response object that supports redirection afte the create or delete action is successful or it shows the status page. 
    */
   static handleOwnBookings(req, res) {
     const selectedBookingId = req.params.id;
