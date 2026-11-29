@@ -2648,6 +2648,21 @@ and keep the most common actions accessible.
     border-radius: 999px;
     background-color: var(--orange);
   }
+
+  .booking-review-page,
+  .booking-confirmed-page,
+  .status-page-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .booking-review-page .site-footer,
+  .booking-confirmed-page .site-footer
+  .status-page-main .site-footer {
+    margin-top: auto;
+  }
 }
 /* small laptops and desktops with limited vertical space.
 This breakpoint reduces the size of the signup form and 

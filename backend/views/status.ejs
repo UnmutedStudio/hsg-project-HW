@@ -5,7 +5,7 @@
         <title>High Street Gym - Status</title>
     </head>
     <body>
-        <main>
+        <main class="status-page-main">
             <% if (typeof authenticatedUser !== "undefined" && authenticatedUser) { %>
                 <%- include("partials/header_authenticated.ejs", {
                     authenticatedUser: authenticatedUser,
