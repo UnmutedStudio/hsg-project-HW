@@ -37,8 +37,9 @@ export class UserController {
   /**
    * Implements getting the sign up page / view.
    * It will have a form that allows the user to enter first & last name and their email and password to become a member
-   *
-   * @type {express.RequestHandler}
+   * 
+   * @param {express.Request} req | this is the express request object that contains user details if available for an authenticated user.
+   * @param {express.Response} res | this is the express response object that renders the signup page
    */
   static viewSignup(req, res) {
     res.render('signup.ejs', {
@@ -47,8 +48,9 @@ export class UserController {
   }
   /**
    * THis validates the sign up of a guest user and creates a new member account
-   *
-   * @type {express.RequestHandler}
+   * 
+   * @param {express.Request} req | this is the express request object that contains: form data that is submitted for the sign up by a guest user.
+   * @param {express.Response} res | this is the express response object that supports redirect after an account is created successfully or renders a status page. 
    */
   static async handleSignup(req, res) {
     const formData = req.body;
@@ -145,8 +147,9 @@ export class UserController {
   }
   /**
    * This renders the User management CRUD page for the admin role and has the option to select a user by ID
-   *
-   * @type {express.RequestHandler}
+   * 
+   * @param {express.Request} req | this is the express request object that contains: the user id that is selecter, the rolfilter & sortquery parameters.
+   * @param {express.Response} res | this is the express response object that renders the user managment or the status page.
    */
   static viewUserManagement(req, res) {
     const selectedUserId = req.params.id;
@@ -216,8 +219,9 @@ export class UserController {
   }
   /**
    * This handles CREATE, UPDATE and DELETE actions that are completed on the user management page
-   *
-   * @type {express.RequestHandler}
+   * 
+   * @param {express.Request} req | this is the express request object that contains: selected user id, form data that iwas submitted and user who is authenticated.
+   * @param {express.Response} res | this is the express response object that supports redirection after create, update or delete action is successful or it renders the status page.
    */
   static handleUserManagement(req, res) {
     const selectedUserId = req.params.id;

@@ -68,7 +68,8 @@ export class SessionController {
   /**
    * Render the session time table for members and guest users.
    *
-   * @type {express.RequestHandler}
+   * @param {express.Request} req | this is the express request object that contains: the activity, trainer, location, the date range query parameters and the authenticated user details if available
+   * @param {express.Response} res | this is the express response object that renders the session timetable or the status page.
    */
   static viewSessionTimetable(req, res) {
     if (
@@ -196,9 +197,10 @@ export class SessionController {
       });
   }
   /**
-   * Render the trainer session time table for the authenticated user
-   *
-   * @type {express.RequestHandler}
+   * Render the trainer session management page for the authenticated trainer.
+   * 
+   * @param {express.Request} req | this is the express request object that contains: the selected session id, the authenticated trainer details, the search, activity and location filters and the date range and sort query parameters. 
+   * @param {express.Response} res | this is the express response object that renders the trainer session management page or the status page
    */
   static viewTrainerSessions(req, res) {
     const selectedSessionId = req.params.id;
@@ -397,8 +399,9 @@ export class SessionController {
   }
   /**
    * This renders the admin mangement page for sessions with readable data
-   *
-   * @type {express.RequestHandler}
+   * 
+   * @param {express.Request} req | this is the express request object that contains: the admin who is authenticated, session id that is selected, the search, activity, trainer and location filters and the date range and sort query parameters.
+   * @param {express.Response} res | this is the express response object that renders the admin session management page or the status page.
    */
   static viewSessionManagement(req, res) {
     const selectedSessionId = req.params.id;
@@ -629,8 +632,9 @@ export class SessionController {
   }
   /**
    * This handles the management of the sessions in the admin page for CREATE, Update and DELETE actions
-   *
-   * @type {express.RequestHandler}
+   * 
+   * @param {express.Request} req | this is the express request object that contains: selected session id, form data that is submitted and the authenticated admin details.
+   * @param {express.Response} res | this is the express response object that supports a redirect after a create, update or delete action is successful or it renders the status page.
    */
   static handleSessionManagement(req, res) {
     const selectedSessionId = req.params.id;
@@ -942,7 +946,8 @@ export class SessionController {
    * This the management of the sessions from the authenicated trainer
    * the page allows for CREATE, Update and DELETE actions
    *
-   * @type {express.RequestHandler}
+   * @param {express.Request} req | this is the express request object that contains: selected session id, form data that is submitted and the authenticated trainer details.
+   * @param {express.Response} res | this is the express response object that supports a redirect after a create, update or delete action is successful or it renders the status page.
    */
   static handleTrainerSessions(req, res) {
     const selectedSessionId = req.params.id;

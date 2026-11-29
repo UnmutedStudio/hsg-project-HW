@@ -55,7 +55,7 @@ export class AuthenticationController {
   /**
    * Implements getting the login page / view. It will have a form that allows the user to enter their email and password
    *
-   * @param {express.Request} req | this is the express request object that contains user details that is authenticated if they are available
+   * @param {express.Request} req | this is the express request object that contains user details that is authenticated if they are available.
    * @param {express.Response} res | this is the express response object that renders the login page
    */
   static viewAuthenticate(req, res) {
