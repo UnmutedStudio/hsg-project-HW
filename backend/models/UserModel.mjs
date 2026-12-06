@@ -29,6 +29,22 @@ export class UserModel extends DatabaseModel {
     this.deleted = deleted;
     this.authenticationKey = authenticationKey;
   }
+  /**
+   * This is to converts the user object from the above details to a safe object for JSON API responses.
+   * to ensure that any sensitive authentication and internal database fields are excluded on the front end and can't be called.
+   *
+   * @returns {object} | Safe user details
+   */
+  toJSON() {
+    return {
+      id: this.id,
+      firstName: this.firstName,
+      lastName: this.lastName,
+      email: this.email,
+      role: this.role,
+    };
+  }
+
 
   /**
    * This method is used to convert a table row into a UserModel object

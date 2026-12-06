@@ -22,7 +22,10 @@ export function AuthenticationProvider({ children }) {
       fetchAPI('GET', '/users/self', null, authenticationKey)
         .then((response) => {
           if (response.status === 200) {
-            setUser(response.body);
+            setUser({
+              ...response.body,
+              authenticationKey,
+            });
             setStatus('loaded');
           } else {
             setStatus(response.body.message);
@@ -54,7 +57,10 @@ export function useAuthenticate(restrictToRoles = null) {
         fetchAPI('GET', '/users/self', null, authenticationKey)
           .then((response) => {
             if (response.status === 200) {
-              setUser(response.body);
+              setUser({
+                ...response.body,
+                authenticationKey,
+              });
               setStatus('loaded');
             } else {
               setStatus(response.body.message);

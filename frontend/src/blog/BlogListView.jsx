@@ -97,8 +97,7 @@ function BlogListView() {
                   ).toLocaleDateString("en-AU")}
                 </div>
               </div>
-              {user &&
-                (user.role == "admin" || blogPostDetail.blogPost.userId == user.id) && (
+              {user && blogPostDetail.blogPost.userId == user.id && (
                   <button
                     type="button"
                     onClick={() => deleteBlogPost(blogPostDetail.blogPost.id)}
